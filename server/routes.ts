@@ -79,7 +79,9 @@ export async function registerRoutes(
       filePath,
       jobTitle,
       jobDescription
-    ]);
+    ], {
+      env: { ...process.env } // Explicitly pass environment variables
+    });
 
     let dataString = "";
     let errorString = "";

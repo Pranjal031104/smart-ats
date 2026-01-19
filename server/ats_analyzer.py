@@ -21,7 +21,15 @@ def extract_text_from_pdf(pdf_path):
 def analyze_resume(resume_text, job_title, job_description):
     api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
-        return {"error": "GEMINI_API_KEY not found in environment variables"}
+        return {
+            "atsScore": 0,
+            "matchedSkills": [],
+            "missingSkills": [],
+            "strengths": [],
+            "weaknesses": ["Configuration Error"],
+            "suggestions": ["Please add your GEMINI_API_KEY to the environment variables (Secrets in Replit)."],
+            "summary": "Analysis could not start because the Gemini API key is missing."
+        }
 
     genai.configure(api_key=api_key)
     
@@ -55,24 +63,24 @@ def analyze_resume(resume_text, job_title, job_description):
 
     try:
         response = model.generate_content(prompt)
-        text_response = response.text
+        text_response = response.text.strip()
         
-        # Clean up if the model wraps it in markdown code blocks
-        if text_response.startswith("```json"):
-            text_response = text_response[7:]
-        if text_response.endswith("```"):
-            text_response = text_response[:-3]
+        # More robust JSON extraction
+        if "```json" in text_response:
+            text_response = text_response.split("```json")[1].split("```")[0].strip()
+        elif "```" in text_response:
+            text_response = text_response.split("```")[1].split("```")[0].strip()
             
-        return json.loads(text_response.strip())
+        return json.loads(text_response)
     except Exception as e:
         return {
             "atsScore": 0,
             "matchedSkills": [],
             "missingSkills": [],
             "strengths": [],
-            "weaknesses": ["Error analyzing resume"],
-            "suggestions": [f"Analysis failed: {str(e)}"],
-            "summary": "System error during analysis."
+            "weaknesses": ["Analysis Error"],
+            "suggestions": [f"Error: {str(e)}"],
+            "summary": "The AI encountered an issue while analyzing the resume."
         }
 
 if __name__ == "__main__":
