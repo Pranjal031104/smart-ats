@@ -126,7 +126,6 @@ export default function Landing() {
           
           <div className="mt-8 pt-6 border-t border-slate-100 flex items-center justify-center gap-2 text-xs text-slate-400">
             <ShieldCheck className="w-4 h-4" />
-            Secure & Private • No credit card required
           </div>
         </div>
       </div>

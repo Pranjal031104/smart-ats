@@ -9,6 +9,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 def extract_text_from_pdf(pdf_path):
+    
     try:
         reader = PdfReader(pdf_path)
         text = ""

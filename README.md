@@ -28,7 +28,7 @@ This is a Full-Stack Resume Analyzer application using React (Frontend) and Pyth
     ```
 2.  Run the application:
     ```bash
-    npm run dev
+     run dev
     ```
 
 ## Application Flow
