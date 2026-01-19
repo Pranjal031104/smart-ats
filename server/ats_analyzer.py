@@ -34,7 +34,7 @@ def analyze_resume(resume_text, job_title, job_description):
     genai.configure(api_key=api_key)
     
     # Use a standard model that is widely available
-    model = genai.GenerativeModel('gemini-1.5-flash')
+    model = genai.GenerativeModel('gemini-2.5-flash')
 
     prompt = f"""
     Act as an expert Application Tracking System (ATS) and Career Coach.
